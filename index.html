@@ -6,7 +6,7 @@
   <title>Kho Script Roblox</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Be+Vietnam+Pro:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     /* =========================================================================
@@ -54,7 +54,7 @@
       /* -----------------------------------------------------------------------
          [MỤC 5] CÁC MỤC DẠNG LƯỚI 2 CỘT VUÔNG 1:1
          - Mục nào ghi tên ở đây sẽ tự hiển thị lưới 2 cột + ảnh 1:1 + nút "Link Tải".
-         - Các mục còn lại tự hiển thị thẻ ngang + ảnh 16:9 + nút "Link Script".
+         - Các mục còn lại tự hiển thị thẻ đầy đủ ảnh + nút "Link Script".
          ----------------------------------------------------------------------- */
       cacMucDangLuoi2Cot: ["Client Hack"],
 
@@ -64,7 +64,8 @@
          HƯỚNG DẪN CHỈNH SỬA SIÊU NHANH:
          1. THAY ẢNH BANNER (anhBanner):
             - Điền tên file ảnh úp trên GitHub (vd: "bf1.jpg") hoặc dán link ảnh ("https://...").
-            - Để trống "" web sẽ tự tạo banner cam lửa mặc định đúng tỉ lệ 16:9 hoặc 1:1.
+            - Ảnh sẽ tự động hiển thị ĐẦY ĐỦ 100% không bị cắt góc hay cắt chữ.
+            - Để trống "" web sẽ tự tạo banner cam lửa mặc định.
          2. THAY TIÊU ĐỀ (tenScript):
             - Sửa chữ bên trong dấu ngoặc kép, vd: tenScript: "Redz Hub V2".
          3. THAY LINK HOẶC CODE SCRIPT (linkScript):
@@ -81,9 +82,9 @@
         /* ---------------- MỤC 1: BLOX FRUIT ---------------- */
         "Blox Fruit": [
           {
-            tenScript: "None",
-            anhBanner: "",
-            linkScript: "https://example.com/bf-1"
+            tenScript: "Teddy Hub Kaitun",
+            anhBanner: "https://i.ibb.co/rfNHZQvS/IMG-3311.jpg",
+            linkScript: "https://vuotnhanh.com/jDMI"
           },
           {
             tenScript: "None",
@@ -103,12 +104,7 @@
           {
             tenScript: "None",
             anhBanner: "",
-            linkScript: "https://example.com/egg-1"
-          },
-          {
-            tenScript: "None",
-            anhBanner: "",
-            linkScript: "https://example.com/egg-2"
+            linkScript: ""
           }
           // >>> MẪU THÊM SCRIPT MỚI VÀO STEAL AN EGG (bỏ dấu // ở 5 dòng dưới):
           // ,{
@@ -121,14 +117,19 @@
         /* ---------------- MỤC 3: ANIME PIXEL LEGENDS ---------------- */
         "Anime Pixel Legends": [
           {
-            tenScript: "None",
-            anhBanner: "",
-            linkScript: "https://example.com/apl-1"
+            tenScript: "Apel Hub",
+            anhBanner: "https://i.ibb.co/XR3C9Wk/IMG-3296.png",
+            linkScript: "https://vuotnhanh.com/SXen"
           },
           {
-            tenScript: "None",
-            anhBanner: "",
-            linkScript: "https://example.com/apl-2"
+            tenScript: "Arsenic Hub",
+            anhBanner: "https://i.ibb.co/0pKTxZjX/IMG-3302.png",
+            linkScript: "https://vuotnhanh.com/40KY"
+          },
+          {
+            tenScript: "Rs Hub",
+            anhBanner: "https://i.ibb.co/HfXNsxsB/IMG-3309.png",
+            linkScript: "https://vuotnhanh.com/ezpH"
           }
           // >>> MẪU THÊM SCRIPT MỚI VÀO ANIME PIXEL LEGENDS (bỏ dấu // ở 5 dòng dưới):
           // ,{
@@ -174,19 +175,17 @@
   </script>
 
   <!-- =========================================================================
-       CSS PHẲNG TIÊU CHUẨN — TỐI ƯU HOÀN HẢO CHO SAFARI iOS & MOBILE
+       CSS PHẲNG TIÊU CHUẨN — SIÊU NHẸ CHO MÁY YẾU & HIỆN ĐẦY ĐỦ 100% ẢNH BANNER
        ========================================================================= -->
   <style>
     :root {
-      --bg-top: #050507;
-      --bg-bottom: #0b0604;
+      --bg-top: #090605;
+      --bg-bottom: #060404;
       --text: #ffffff;
-      --muted: rgba(255, 228, 200, 0.62);
+      --muted: rgba(255, 228, 200, 0.64);
       --lava: #ea580c;
       --orange: #f97316;
-      --orange-bright: #fb923c;
       --amber: #fbbf24;
-      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --font-main: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -210,33 +209,24 @@
 
     html, body {
       min-height: 100%;
-      background-color: var(--bg-top);
+      background-color: var(--bg-bottom);
       color: var(--text);
       overflow-x: hidden;
     }
 
+    /* Nền tối mượt không dùng background-attachment: fixed để cuộn nhẹ trên mobile */
     body {
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      background-attachment: fixed;
+      background-image: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       padding-bottom: 92px;
     }
 
-    /* 2 lớp Canvas lửa rơi 60fps */
-    #skyCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
+    /* 1 lớp Canvas nền duy nhất (DPR = 1, ~30fps, không gradient) */
     #emberCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 20;
+      z-index: 0;
       pointer-events: none;
     }
 
@@ -250,40 +240,21 @@
     }
 
     /* =========================================================================
-       HIỆU ỨNG iOS 26 LIQUID GLASS VIỀN CAM LỬA (.ios-glass)
-       Dùng border + box-shadow chuẩn, không dùng pseudo-element che input/nút
+       GLOSSY DARK EMBER (.ember-glass) — KHÔNG backdrop-filter, 1 LỚP SHADOW
        ========================================================================= */
-    .ios-glass {
+    .ember-glass {
       position: relative;
-      background: rgba(20, 11, 6, 0.62);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1.4px solid rgba(251, 146, 60, 0.48);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 224, 185, 0.32),
-        inset 0 -1px 1px rgba(234, 88, 12, 0.22),
-        0 10px 28px rgba(0, 0, 0, 0.55),
-        0 0 18px rgba(249, 115, 22, 0.14);
-      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    @keyframes spin360 {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes spinReverse360 {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
+      background: linear-gradient(180deg, #1a0e08 0%, #120905 100%);
+      border: 1.3px solid rgba(251, 146, 60, 0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.48);
     }
 
     /* =========================================================================
-       BẢNG LOGO (HERO CARD) — BỎ VIỀN NGOÀI + PHÓNG TO LOGO, CHỮ & ICON
+       ĐẦU TRANG — KHÔNG KHUNG VIỀN NGOÀI, LOGO 134x134 TĨNH, TIÊU ĐỀ NEON CAM
        ========================================================================= */
     .hero-card {
       padding: 12px 6px 18px;
       margin-bottom: 10px;
-      overflow: visible;
     }
 
     .brand-col {
@@ -295,130 +266,26 @@
     }
 
     .logo-stage {
-      position: relative;
-      width: 166px;
-      height: 166px;
-      display: grid;
-      place-items: center;
+      width: 134px;
+      height: 134px;
       margin: 0 auto 14px;
       flex-shrink: 0;
     }
 
-    .logo-glow {
-      position: absolute;
-      width: 164px;
-      height: 164px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.48) 0%, rgba(234, 88, 12, 0.2) 50%, transparent 72%);
-      animation: logoGlowPulse 3.4s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-
-    @keyframes logoGlowPulse {
-      0% { transform: scale(0.92); opacity: 0.78; }
-      100% { transform: scale(1.08); opacity: 1; }
-    }
-
-    .logo-orbit {
-      position: absolute;
-      width: 158px;
-      height: 158px;
-      border-radius: 50%;
-      border: 1px dashed rgba(251, 191, 36, 0.42);
-      animation: spinReverse360 9s linear infinite;
-      will-change: transform;
-      pointer-events: none;
-    }
-
-    .orbit-dot {
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #fff7ed;
-      box-shadow: 0 0 8px #fbbf24, 0 0 14px #ea580c;
-    }
-
-    .orbit-dot-1 {
-      top: -3.5px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .orbit-dot-2 {
-      bottom: -3.5px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .brand-logo-ring {
-      position: relative;
-      z-index: 2;
-      width: 140px;
-      height: 140px;
-      border-radius: 34px;
-      padding: 3px;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      box-shadow:
-        0 0 24px rgba(249, 115, 22, 0.52),
-        0 8px 22px rgba(0, 0, 0, 0.72);
-    }
-
-    .brand-logo-ring::before {
-      content: "";
-      position: absolute;
-      width: 160%;
-      height: 160%;
-      background: conic-gradient(
-        from 0deg,
-        #ea580c 0%,
-        #fbbf24 22%,
-        #fff7ed 32%,
-        #f97316 48%,
-        #7c2d12 72%,
-        #ea580c 100%
-      );
-      animation: spin360 3.2s linear infinite;
-      will-change: transform;
-    }
-
     .brand-logo {
-      position: relative;
-      z-index: 1;
       width: 134px;
       height: 134px;
-      border-radius: 31px;
+      border-radius: 28px;
       background: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fbbf24 100%);
+      border: 2px solid rgba(251, 146, 60, 0.88);
+      box-shadow: 0 6px 22px rgba(249, 115, 22, 0.36);
       display: grid;
       place-items: center;
       font-family: "Barlow Condensed", "Be Vietnam Pro", sans-serif;
       font-size: 62px;
-      font-weight: 900;
+      font-weight: 800;
       color: #ffffff;
       overflow: hidden;
-      text-shadow: 0 2px 10px rgba(124, 45, 18, 0.55);
-    }
-
-    .brand-logo::after {
-      content: "";
-      position: absolute;
-      top: -30%;
-      left: -120%;
-      width: 60%;
-      height: 160%;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
-      transform: rotate(24deg);
-      animation: logoSheen 4.4s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes logoSheen {
-      0%, 58% { left: -120%; opacity: 0; }
-      72% { opacity: 1; }
-      92% { left: 150%; opacity: 0.9; }
-      100% { left: 160%; opacity: 0; }
     }
 
     .brand-logo img {
@@ -428,39 +295,18 @@
       display: block;
     }
 
-    /* Tiêu đề Gaming dày đậm, to cao nhưng gọn ngang + Neon Cam 4 tầng */
+    /* Tiêu đề Neon Cam tĩnh chỉ 2 lớp text-shadow để cực nhẹ GPU */
     .brand-title {
       font-family: "Barlow Condensed", "Be Vietnam Pro", sans-serif;
       font-size: clamp(38px, 10.6vw, 46px);
-      font-weight: 900;
-      letter-spacing: 0.2px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
       line-height: 1.08;
       color: #fff8f0;
-      -webkit-text-stroke: 0.6px rgba(255, 240, 224, 0.55);
       white-space: nowrap;
       text-shadow:
-        0 0 6px rgba(255, 224, 178, 0.95),
-        0 0 14px rgba(255, 146, 43, 0.95),
-        0 0 26px rgba(255, 94, 0, 0.82),
-        0 0 42px rgba(234, 88, 12, 0.6);
-      animation: neonPulse 3.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes neonPulse {
-      0% {
-        text-shadow:
-          0 0 5px rgba(255, 224, 178, 0.88),
-          0 0 12px rgba(255, 146, 43, 0.84),
-          0 0 22px rgba(255, 94, 0, 0.68),
-          0 0 36px rgba(234, 88, 12, 0.48);
-      }
-      100% {
-        text-shadow:
-          0 0 7px rgba(255, 232, 195, 1),
-          0 0 16px rgba(255, 146, 43, 1),
-          0 0 30px rgba(255, 94, 0, 0.92),
-          0 0 48px rgba(234, 88, 12, 0.72);
-      }
+        0 0 8px rgba(255, 160, 64, 0.9),
+        0 0 22px rgba(234, 88, 12, 0.72);
     }
 
     .brand-divider {
@@ -469,10 +315,9 @@
       border-radius: 999px;
       margin: 10px auto 16px;
       background: linear-gradient(90deg, #ea580c, #fbbf24, #ea580c);
-      box-shadow: 0 0 14px rgba(249, 115, 22, 0.95);
     }
 
-    /* 3 nút Mạng Xã Hội */
+    /* 3 nút Mạng Xã Hội 54x54px */
     .social-row {
       display: flex;
       align-items: center;
@@ -492,12 +337,11 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      transition: transform 0.18s var(--ease-spring), filter 0.18s ease;
+      transition: transform 0.14s ease;
     }
 
     .social-btn:active {
-      transform: scale(0.91);
-      filter: brightness(1.15);
+      transform: scale(0.92);
     }
 
     .social-btn svg {
@@ -506,26 +350,17 @@
 
     .social-btn.social-tiktok {
       background: #0a0a0e;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.2),
-        0 6px 16px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .social-btn.social-youtube {
       background: #1a0707;
-      border: 1px solid rgba(255, 0, 0, 0.45);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 190, 190, 0.2),
-        0 6px 16px rgba(255, 0, 0, 0.24);
+      border: 1px solid rgba(255, 0, 0, 0.48);
     }
 
     .social-btn.social-discord {
       background: linear-gradient(135deg, #5865F2, #4752C4);
-      border: 1px solid rgba(215, 220, 255, 0.48);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.34),
-        0 6px 16px rgba(88, 101, 242, 0.42);
+      border: 1px solid rgba(215, 220, 255, 0.45);
     }
 
     /* =========================================================================
@@ -547,12 +382,7 @@
     }
 
     .search-box:focus-within {
-      background: rgba(28, 14, 6, 0.78);
       border-color: rgba(251, 146, 60, 0.9);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 232, 200, 0.4),
-        0 0 18px rgba(249, 115, 22, 0.34),
-        0 8px 22px rgba(0, 0, 0, 0.52);
     }
 
     .search-icon {
@@ -573,7 +403,7 @@
       outline: none;
       color: #ffffff;
       font-size: 15.5px;
-      font-weight: 500;
+      font-weight: 600;
       -webkit-appearance: none;
       appearance: none;
     }
@@ -603,7 +433,6 @@
 
     .clear-btn:active {
       transform: scale(0.9);
-      background: rgba(251, 146, 60, 0.45);
     }
 
     .search-dropdown {
@@ -617,24 +446,14 @@
       overscroll-behavior: contain;
       border-radius: 16px;
       padding: 6px;
-      background: rgba(18, 10, 5, 0.95);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      background: #140b06;
       border: 1.3px solid rgba(251, 146, 60, 0.55);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 224, 190, 0.26),
-        0 18px 38px rgba(0, 0, 0, 0.82);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
       display: none;
     }
 
     .search-dropdown.open {
       display: block;
-      animation: dropIn 0.16s ease-out;
-    }
-
-    @keyframes dropIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .drop-item {
@@ -645,7 +464,6 @@
       padding: 9px 10px;
       border-radius: 12px;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
 
     .drop-item:not(:last-child) {
@@ -682,7 +500,7 @@
       font-size: 11.5px;
       color: rgba(255, 200, 150, 0.82);
       margin-top: 2px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .drop-action {
@@ -694,7 +512,6 @@
       color: #ffffff;
       font-size: 12px;
       font-weight: 700;
-      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.42);
     }
 
     .drop-action:active {
@@ -709,7 +526,7 @@
     }
 
     /* =========================================================================
-       THANH DANH MỤC SCRIPT — XẾP GỌN 2 HÀNG, NỀN CAM CHỮ TRẮNG DỄ ĐỌC
+       THANH DANH MỤC SCRIPT — XẾP GỌN 2 HÀNG, NỀN CAM CHỮ TRẮNG
        ========================================================================= */
     .cat-section-title {
       text-align: center;
@@ -730,8 +547,6 @@
     }
 
     .cat-pill {
-      -webkit-appearance: none;
-      appearance: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -741,18 +556,14 @@
       font-size: 12.5px;
       font-weight: 700;
       color: #ffffff;
-      background: linear-gradient(135deg, rgba(194, 65, 12, 0.88), rgba(154, 52, 18, 0.94));
+      background: linear-gradient(135deg, #c2410c, #9a3412);
       border: 1.2px solid rgba(251, 146, 60, 0.55);
-      cursor: pointer;
       white-space: nowrap;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 237, 213, 0.25),
-        0 4px 12px rgba(124, 45, 18, 0.35);
-      transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.14s ease;
     }
 
     .cat-pill:active {
-      transform: scale(0.94);
+      transform: scale(0.95);
     }
 
     .cat-pill.active {
@@ -760,10 +571,7 @@
       border-color: #ffedd5;
       color: #ffffff;
       font-weight: 800;
-      text-shadow: 0 1px 3px rgba(124, 45, 18, 0.65);
-      box-shadow:
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.48),
-        0 0 18px rgba(249, 115, 22, 0.65);
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.45);
     }
 
     .cat-count {
@@ -778,7 +586,6 @@
       display: inline-grid;
       place-items: center;
       line-height: 1;
-      text-shadow: none;
     }
 
     .cat-pill.active .cat-count {
@@ -787,7 +594,7 @@
     }
 
     /* =========================================================================
-       THẺ SCRIPT 16:9 & LƯỚI CLIENT HACK 2 CỘT 1:1
+       THẺ SCRIPT (HIỆN ĐẦY ĐỦ 100% ẢNH) & LƯỚI CLIENT HACK 2 CỘT 1:1
        ========================================================================= */
     .card-list {
       display: flex;
@@ -799,21 +606,28 @@
       border-radius: 20px;
       padding: 10px;
       overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 260px;
+      contain: layout style paint;
     }
 
+    /* Hiển thị TRỌN VẸN 100% ảnh banner không cắt góc/cắt chữ */
     .card-banner {
       width: 100%;
-      aspect-ratio: 16 / 9;
       border-radius: 14px;
       overflow: hidden;
-      background: #140904;
+      background: #120804;
       border: 1px solid rgba(251, 146, 60, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .card-banner img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      max-height: 320px;
+      object-fit: contain;
       display: block;
     }
 
@@ -827,8 +641,6 @@
     }
 
     .btn-link {
-      position: relative;
-      overflow: hidden;
       width: 100%;
       height: 44px;
       border-radius: 14px;
@@ -842,16 +654,11 @@
       justify-content: center;
       gap: 7px;
       text-decoration: none;
-      cursor: pointer;
-      box-shadow:
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.48),
-        0 6px 18px rgba(234, 88, 12, 0.42);
-      transition: transform 0.16s var(--ease-spring), filter 0.16s ease;
+      transition: transform 0.14s ease;
     }
 
     .btn-link:active {
       transform: scale(0.97);
-      filter: brightness(1.08);
     }
 
     .btn-link svg {
@@ -874,6 +681,9 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 260px;
+      contain: layout style paint;
     }
 
     .client-banner {
@@ -881,14 +691,17 @@
       aspect-ratio: 1 / 1;
       border-radius: 13px;
       overflow: hidden;
-      background: #140904;
+      background: #120804;
       border: 1px solid rgba(251, 146, 60, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .client-banner img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
@@ -938,19 +751,15 @@
       color: #ffffff;
       font-size: 13px;
       font-weight: 700;
+      transition: transform 0.14s ease;
     }
 
     .music-pill:active {
-      transform: scale(0.94);
+      transform: scale(0.95);
     }
 
     .music-pill.playing {
-      background: rgba(34, 16, 6, 0.78);
-      border-color: rgba(251, 146, 60, 0.8);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 224, 185, 0.4),
-        0 8px 24px rgba(0, 0, 0, 0.6),
-        0 0 20px rgba(249, 115, 22, 0.36);
+      border-color: rgba(251, 146, 60, 0.85);
     }
 
     .music-disc {
@@ -961,47 +770,18 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 0 12px rgba(249, 115, 22, 0.6);
     }
 
-    .music-pill.playing .music-disc {
-      animation: spin360 4s linear infinite;
-    }
-
-    .eq-bars {
+    .music-dot {
       display: none;
-      align-items: flex-end;
-      gap: 2.5px;
-      height: 13px;
-      margin-left: 1px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fbbf24;
     }
 
-    .music-pill.playing .eq-bars {
-      display: inline-flex;
-    }
-
-    .eq-bar {
-      width: 2.5px;
-      border-radius: 99px;
-      background: linear-gradient(180deg, #fff7ed 0%, #fbbf24 45%, #ea580c 100%);
-      height: 4px;
-    }
-
-    .music-pill.playing .eq-bar:nth-child(1) {
-      animation: eqBounce 0.68s ease-in-out infinite alternate;
-    }
-
-    .music-pill.playing .eq-bar:nth-child(2) {
-      animation: eqBounce 0.52s ease-in-out 0.16s infinite alternate;
-    }
-
-    .music-pill.playing .eq-bar:nth-child(3) {
-      animation: eqBounce 0.74s ease-in-out 0.28s infinite alternate;
-    }
-
-    @keyframes eqBounce {
-      0% { height: 3.5px; }
-      100% { height: 13px; }
+    .music-pill.playing .music-dot {
+      display: inline-block;
     }
 
     .back-top-btn {
@@ -1015,21 +795,18 @@
       display: grid;
       place-items: center;
       color: #ffedd5;
-      opacity: 0.9;
+      opacity: 0.92;
+      transition: transform 0.14s ease;
     }
 
     .back-top-btn.scrolled {
       opacity: 1;
       color: #ffffff;
-      border-color: rgba(251, 146, 60, 0.8);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 224, 185, 0.4),
-        0 8px 24px rgba(0, 0, 0, 0.6),
-        0 0 20px rgba(249, 115, 22, 0.36);
+      border-color: rgba(251, 146, 60, 0.85);
     }
 
     .back-top-btn:active {
-      transform: scale(0.91);
+      transform: scale(0.92);
     }
 
     /* Toast thông báo */
@@ -1037,7 +814,7 @@
       position: fixed;
       bottom: 70px;
       left: 50%;
-      transform: translateX(-50%) translateY(16px);
+      transform: translateX(-50%) translateY(14px);
       padding: 10px 20px;
       border-radius: 999px;
       color: #ffffff;
@@ -1045,7 +822,7 @@
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s var(--ease-spring), transform 0.25s var(--ease-spring);
+      transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 200;
       white-space: nowrap;
     }
@@ -1058,26 +835,18 @@
 </head>
 <body>
 
-  <!-- 2 lớp Canvas lửa rơi 60fps -->
-  <canvas id="skyCanvas"></canvas>
+  <!-- 1 lớp Canvas nền siêu nhẹ (DPR = 1, ~30fps, không gradient) -->
   <canvas id="emberCanvas"></canvas>
 
   <!-- Thẻ Audio nhạc nền chuẩn iOS/Android (KHÔNG gắn crossorigin) -->
-  <audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline></audio>
+  <audio id="bgMusic" loop preload="metadata" playsinline webkit-playsinline></audio>
 
   <div class="app">
-    <!-- BẢNG LOGO ĐẦU TRANG -->
+    <!-- ĐẦU TRANG: LOGO 134x134 + TIÊU ĐỀ NEON CAM + 3 ICON MXH -->
     <header class="hero-card">
       <div class="brand-col">
         <div class="logo-stage">
-          <div class="logo-glow" aria-hidden="true"></div>
-          <div class="logo-orbit" aria-hidden="true">
-            <span class="orbit-dot orbit-dot-1"></span>
-            <span class="orbit-dot orbit-dot-2"></span>
-          </div>
-          <div class="brand-logo-ring">
-            <div class="brand-logo" id="brandLogo"></div>
-          </div>
+          <div class="brand-logo" id="brandLogo"></div>
         </div>
         <h1 class="brand-title" id="brandTitle"></h1>
         <div class="brand-divider" aria-hidden="true"></div>
@@ -1085,9 +854,9 @@
       </div>
     </header>
 
-    <!-- THANH TÌM KIẾM NGAY DƯỚI BẢNG LOGO -->
+    <!-- THANH TÌM KIẾM NGAY DƯỚI LOGO -->
     <div class="search-wrap" id="searchWrap">
-      <div class="search-box ios-glass">
+      <div class="search-box ember-glass">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
@@ -1096,7 +865,7 @@
           type="text"
           id="searchInput"
           class="search-input"
-          placeholder="Tìm nhanh script (vd: A, N)..."
+          placeholder="Tìm nhanh script"
           autocomplete="off"
         />
         <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Xóa tìm kiếm">&times;</button>
@@ -1108,12 +877,12 @@
     <div class="cat-section-title">• DANH MỤC SCRIPT •</div>
     <nav class="categories" id="categoryBar" aria-label="Danh mục script"></nav>
 
-    <!-- DANH SÁCH THẺ SCRIPT 16:9 & LƯỚI CLIENT HACK 2 CỘT 1:1 -->
+    <!-- DANH SÁCH THẺ SCRIPT & LƯỚI CLIENT HACK 2 CỘT 1:1 -->
     <main class="card-list" id="cardList"></main>
   </div>
 
   <!-- Nút Nhạc nền góc dưới trái -->
-  <button type="button" id="musicBtn" class="music-pill ios-glass" aria-label="Bật hoặc tắt nhạc nền">
+  <button type="button" id="musicBtn" class="music-pill ember-glass" aria-label="Bật hoặc tắt nhạc nền">
     <span class="music-disc">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 18V5l12-2v13"></path>
@@ -1122,24 +891,20 @@
       </svg>
     </span>
     <span id="musicText">Nhạc: Chạm để bật</span>
-    <span class="eq-bars" aria-hidden="true">
-      <span class="eq-bar"></span>
-      <span class="eq-bar"></span>
-      <span class="eq-bar"></span>
-    </span>
+    <span class="music-dot" aria-hidden="true"></span>
   </button>
 
   <!-- Nút Back to Top góc dưới phải -->
-  <button type="button" id="backToTopBtn" class="back-top-btn ios-glass" aria-label="Lên đầu trang" title="Lên đầu trang">
+  <button type="button" id="backToTopBtn" class="back-top-btn ember-glass" aria-label="Lên đầu trang" title="Lên đầu trang">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="m18 15-6-6-6 6"></path>
     </svg>
   </button>
 
-  <div class="toast ios-glass" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast ember-glass" id="toast" role="status" aria-live="polite"></div>
 
   <!-- =========================================================================
-       LOGIC CHỐNG LỖI (ANTI-CRASH), TÌM KIẾM DROPDOWN & NHẠC NỀN ỔN ĐỊNH
+       LOGIC CHỐNG LỖI (ANTI-CRASH), CACHE SVG, FRAGMENT, DEBOUNCE & NHẠC NỀN
        ========================================================================= -->
   <script>
     (function khoiTaoWeb() {
@@ -1155,7 +920,7 @@
         mangXaHoi: (typeof RAW.mangXaHoi === "object" && RAW.mangXaHoi !== null) ? RAW.mangXaHoi : {},
         chuNutScript: typeof RAW.chuNutScript === "string" && RAW.chuNutScript.trim() ? RAW.chuNutScript.trim() : "Link Script",
         chuNutClient: typeof RAW.chuNutClient === "string" && RAW.chuNutClient.trim() ? RAW.chuNutClient.trim() : "Link Tải",
-        goiYTimKiem: typeof RAW.goiYTimKiem === "string" && RAW.goiYTimKiem.trim() ? RAW.goiYTimKiem.trim() : "Tìm nhanh script (vd: A, N)...",
+        goiYTimKiem: typeof RAW.goiYTimKiem === "string" && RAW.goiYTimKiem.trim() ? RAW.goiYTimKiem.trim() : "Tìm nhanh script",
         cacMucDangLuoi2Cot: Array.isArray(RAW.cacMucDangLuoi2Cot) ? RAW.cacMucDangLuoi2Cot : ["Client Hack"],
         cacMuc: (typeof RAW.cacMuc === "object" && RAW.cacMuc !== null && !Array.isArray(RAW.cacMuc)) ? RAW.cacMuc : {}
       };
@@ -1171,6 +936,7 @@
       const tatCaItem = [];
       let autoId = 0;
 
+      // Chuẩn hóa dữ liệu an toàn + hỗ trợ khóa dự phòng (ten/title, anh/banner, link/url)
       try {
         for (const [tenMucGoc, mang] of Object.entries(CFG.cacMuc)) {
           const tenMuc = String(tenMucGoc || "").trim();
@@ -1207,6 +973,10 @@
 
       let mucDangChon = "Tất Cả";
       let tuKhoaTim = "";
+      let searchTimer = null;
+
+      // Cache SVG mặc định trong Map để không tạo lại nhiều lần
+      const svgBannerCache = new Map();
 
       const searchInput = document.getElementById("searchInput");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
@@ -1255,6 +1025,9 @@
       }
 
       function taoBannerMacDinh(tieuDe) {
+        const key = "s:" + String(tieuDe || "None").toUpperCase();
+        if (svgBannerCache.has(key)) return svgBannerCache.get(key);
+
         const text = escapeXml(String(tieuDe || "None").toUpperCase());
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
           <defs>
@@ -1275,19 +1048,22 @@
           <rect width="640" height="360" fill="url(#bg)"/>
           <rect width="640" height="360" fill="url(#g1)"/>
           <rect width="640" height="360" fill="url(#g2)"/>
-          <circle cx="110" cy="76" r="2.2" fill="#fed7aa" opacity="0.65"/>
-          <circle cx="520" cy="276" r="2" fill="#fdba74" opacity="0.6"/>
-          <circle cx="490" cy="84" r="1.8" fill="#ffffff" opacity="0.55"/>
-          <circle cx="176" cy="288" r="1.6" fill="#fb923c" opacity="0.65"/>
           <text x="320" y="184" dominant-baseline="middle" text-anchor="middle"
             fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="2">${text}</text>
         </svg>`;
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        const uri = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        svgBannerCache.set(key, uri);
+        return uri;
       }
 
       function taoBannerClientMacDinh(tieuDe, tenMuc) {
-        const text = escapeXml(String(tieuDe || "None").toUpperCase());
-        const badge = escapeXml(String(tenMuc || "CLIENT HACK").toUpperCase());
+        const badgeRaw = String(tenMuc || "CLIENT HACK").toUpperCase();
+        const titleRaw = String(tieuDe || "None").toUpperCase();
+        const key = "c:" + badgeRaw + "|" + titleRaw;
+        if (svgBannerCache.has(key)) return svgBannerCache.get(key);
+
+        const text = escapeXml(titleRaw);
+        const badge = escapeXml(badgeRaw);
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
           <defs>
             <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
@@ -1308,7 +1084,9 @@
           <text x="200" y="224" dominant-baseline="middle" text-anchor="middle"
             fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="2">${text}</text>
         </svg>`;
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        const uri = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        svgBannerCache.set(key, uri);
+        return uri;
       }
 
       function copyCode(text) {
@@ -1383,6 +1161,8 @@
               const img = document.createElement("img");
               img.src = CFG.anhLogo;
               img.alt = CFG.tenTrang;
+              img.setAttribute("fetchpriority", "high");
+              img.decoding = "async";
               img.onerror = () => {
                 logoEl.innerHTML = "";
                 logoEl.textContent = CFG.chuLogoMacDinh;
@@ -1396,7 +1176,7 @@
 
           const socialRow = document.getElementById("socialRow");
           if (socialRow) {
-            socialRow.innerHTML = "";
+            const frag = document.createDocumentFragment();
             let coNut = false;
 
             ["tiktok", "youtube", "discord"].forEach((key) => {
@@ -1412,9 +1192,11 @@
               a.setAttribute("aria-label", app.label);
               a.title = app.label;
               a.innerHTML = app.svg;
-              socialRow.appendChild(a);
+              frag.appendChild(a);
             });
 
+            socialRow.innerHTML = "";
+            socialRow.appendChild(frag);
             socialRow.classList.toggle("empty", !coNut);
           }
         } catch (err) {
@@ -1426,7 +1208,8 @@
         try {
           const bar = document.getElementById("categoryBar");
           if (!bar) return;
-          bar.innerHTML = "";
+
+          const frag = document.createDocumentFragment();
 
           const btnAll = document.createElement("button");
           btnAll.type = "button";
@@ -1438,7 +1221,7 @@
             veDanhSach();
             capNhatDropdown();
           });
-          bar.appendChild(btnAll);
+          frag.appendChild(btnAll);
 
           danhSachMucHopLe.forEach((tenMuc) => {
             const soLuong = demTheoMuc[tenMuc] || 0;
@@ -1452,8 +1235,11 @@
               veDanhSach();
               capNhatDropdown();
             });
-            bar.appendChild(btn);
+            frag.appendChild(btn);
           });
+
+          bar.innerHTML = "";
+          bar.appendChild(frag);
         } catch (err) {
           console.warn("Lỗi vẽ danh mục:", err);
         }
@@ -1514,14 +1300,13 @@
           }
 
           const ketQua = locDanhSach(false);
-          searchDropdown.innerHTML = "";
-
           if (!ketQua.length) {
             searchDropdown.innerHTML = `<div class="drop-empty">Không tìm thấy script nào khớp với "${escapeHtml(q)}"</div>`;
             searchDropdown.classList.add("open");
             return;
           }
 
+          const frag = document.createDocumentFragment();
           ketQua.forEach((item) => {
             const row = document.createElement("div");
             row.className = "drop-item";
@@ -1556,9 +1341,11 @@
 
             row.appendChild(info);
             row.appendChild(btnLay);
-            searchDropdown.appendChild(row);
+            frag.appendChild(row);
           });
 
+          searchDropdown.innerHTML = "";
+          searchDropdown.appendChild(frag);
           searchDropdown.classList.add("open");
         } catch (err) {
           console.warn("Lỗi dropdown:", err);
@@ -1570,7 +1357,7 @@
 
       function taoTheItem(item) {
         const card = document.createElement("article");
-        card.className = item.laLuoi2Cot ? "client-card ios-glass" : "card ios-glass";
+        card.className = item.laLuoi2Cot ? "client-card ember-glass" : "card ember-glass";
 
         const bannerMacDinh = item.laLuoi2Cot
           ? taoBannerClientMacDinh(item.tenScript, item.muc)
@@ -1583,6 +1370,7 @@
         img.src = linkAnh;
         img.alt = item.tenScript;
         img.loading = "lazy";
+        img.decoding = "async";
         img.onerror = () => {
           img.onerror = null;
           img.src = bannerMacDinh;
@@ -1626,18 +1414,17 @@
           if (!khung) return;
           const ketQua = locDanhSach(true);
 
-          khung.innerHTML = "";
-
           if (!ketQua.length) {
-            khung.innerHTML = `<div class="empty-state ios-glass">Không tìm thấy script nào phù hợp.</div>`;
+            khung.innerHTML = `<div class="empty-state ember-glass">Không tìm thấy script nào phù hợp.</div>`;
             return;
           }
 
+          const frag = document.createDocumentFragment();
           const nhomScript = ketQua.filter((it) => !it.laLuoi2Cot);
           const nhomLuoi2Cot = ketQua.filter((it) => it.laLuoi2Cot);
 
           nhomScript.forEach((item) => {
-            khung.appendChild(taoTheItem(item));
+            frag.appendChild(taoTheItem(item));
           });
 
           if (nhomLuoi2Cot.length > 0) {
@@ -1646,18 +1433,26 @@
             nhomLuoi2Cot.forEach((item) => {
               grid.appendChild(taoTheItem(item));
             });
-            khung.appendChild(grid);
+            frag.appendChild(grid);
           }
+
+          khung.innerHTML = "";
+          khung.appendChild(frag);
         } catch (err) {
           console.warn("Lỗi vẽ danh sách:", err);
         }
       }
 
+      // Debounce nhẹ 80ms khi nhập tìm kiếm để gõ mượt trên máy yếu
       if (searchInput) {
         searchInput.addEventListener("input", (e) => {
           tuKhoaTim = e.target.value;
-          veDanhSach();
-          capNhatDropdown();
+          if (clearSearchBtn) clearSearchBtn.classList.toggle("show", tuKhoaTim.trim().length > 0);
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => {
+            veDanhSach();
+            capNhatDropdown();
+          }, 80);
         });
 
         searchInput.addEventListener("focus", () => {
@@ -1667,6 +1462,7 @@
 
       if (clearSearchBtn) {
         clearSearchBtn.addEventListener("click", () => {
+          clearTimeout(searchTimer);
           tuKhoaTim = "";
           if (searchInput) searchInput.value = "";
           clearSearchBtn.classList.remove("show");
@@ -1817,14 +1613,21 @@
         console.warn("Lỗi nhạc nền:", err);
       }
 
-      /* ---------------- BACK TO TOP ---------------- */
+      /* ---------------- BACK TO TOP (THROTTLE BẰNG rAF) ---------------- */
       const backToTopBtn = document.getElementById("backToTopBtn");
       if (backToTopBtn) {
+        let scrollTicking = false;
         function capNhatBackToTop() {
           const y = window.scrollY || document.documentElement.scrollTop || 0;
           backToTopBtn.classList.toggle("scrolled", y > 120);
+          scrollTicking = false;
         }
-        window.addEventListener("scroll", capNhatBackToTop, { passive: true });
+        window.addEventListener("scroll", () => {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(capNhatBackToTop);
+          }
+        }, { passive: true });
         backToTopBtn.addEventListener("click", () => {
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
@@ -1838,337 +1641,161 @@
   </script>
 
   <!-- =========================================================================
-       HIỆU ỨNG LỬA RƠI 60FPS + TAP EMBER BURST (KHÔNG shadowBlur)
+       HIỆU ỨNG LỬA RƠI CỰC NHẸ: 1 CANVAS, DPR = 1, ~30FPS, KHÔNG GRADIENT
        ========================================================================= -->
   <script>
-    window.addEventListener("load", function khoiChayHieuUngLuaRoi() {
+    window.addEventListener("load", function khoiChayLuaRoiSieuNhe() {
       try {
-        const skyCanvas = document.getElementById("skyCanvas");
-        const emberCanvas = document.getElementById("emberCanvas");
-        if (!skyCanvas || !emberCanvas) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
 
-        const bgCtx = skyCanvas.getContext("2d");
-        const ctx = emberCanvas.getContext("2d");
-        if (!bgCtx || !ctx) return;
+        const canvas = document.getElementById("emberCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d", { alpha: true });
+        if (!ctx) return;
 
         let w = 0;
         let h = 0;
+        let rafId = null;
+        let lastFrameTime = 0;
+        let nextStreakAt = 0;
 
-        const MAX_STREAKS = 14;
-        const MAX_SPARKS = 80;
-        const MAX_TAP_BURSTS = 64;
+        const EMBER_COUNT = 16;
+        const MAX_STREAKS = 2;
+        const embers = [];
+        const streaks = [];
 
-        const bokehOrbs = [];
-        const bgEmbers = [];
-        const fireStreaks = [];
-        const sparks = [];
-        const tapBursts = [];
+        const emberColors = ["#fbbf24", "#fb923c", "#f97316", "#ea580c"];
 
-        let nextSpawnAt = 0;
-        let lastZone = -1;
-        let lastTapTime = 0;
-
-        const emberColors = [
-          "255, 247, 237",
-          "251, 191, 36",
-          "251, 146, 60",
-          "249, 115, 22",
-          "234, 88, 12"
-        ];
-
-        function taoBokeh(randomY) {
-          return {
-            x: Math.random() * w,
-            y: randomY ? Math.random() * h : h + 80 + Math.random() * 80,
-            r: 75 + Math.random() * 90,
-            vy: -0.12 - Math.random() * 0.15,
-            vx: (Math.random() - 0.5) * 0.1,
-            alpha: 0.05 + Math.random() * 0.04,
-            phase: Math.random() * Math.PI * 2,
-            color: Math.random() < 0.6 ? "249, 115, 22" : "251, 146, 60"
-          };
-        }
-
-        function taoHatTanLua(randomY) {
+        function taoHat(randomY) {
           const depth = Math.random();
           return {
-            x: Math.random() * (w + 90) - 20,
-            y: randomY ? Math.random() * h : -10 - Math.random() * 40,
-            r: 0.65 + depth * 1.65,
-            vy: 0.55 + depth * 1.3,
-            vx: -0.3 - depth * 0.38,
-            swayAmp: 0.22 + Math.random() * 0.48,
-            swaySpeed: 0.0014 + Math.random() * 0.0022,
-            phase: Math.random() * Math.PI * 2,
-            baseA: 0.28 + depth * 0.52,
+            x: Math.random() * (w + 40) - 10,
+            y: randomY ? Math.random() * h : -6 - Math.random() * 20,
+            size: 1.4 + depth * 1.8,
+            vy: 0.7 + depth * 1.2,
+            vx: -0.3 - depth * 0.4,
+            alpha: 0.35 + depth * 0.45,
             color: emberColors[Math.floor(Math.random() * emberColors.length)]
           };
         }
 
-        function resize() {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          w = window.innerWidth;
-          h = window.innerHeight;
-
-          skyCanvas.width = w * dpr;
-          skyCanvas.height = h * dpr;
-          bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-          emberCanvas.width = w * dpr;
-          emberCanvas.height = h * dpr;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-          bokehOrbs.length = 0;
-          for (let i = 0; i < 3; i++) {
-            bokehOrbs.push(taoBokeh(true));
-          }
-
-          bgEmbers.length = 0;
-          const emberCount = Math.min(150, Math.max(120, Math.floor((w * h) / 3400)));
-          for (let i = 0; i < emberCount; i++) {
-            bgEmbers.push(taoHatTanLua(true));
-          }
-        }
-
-        function chonVungXuatPhat() {
-          let zone = Math.floor(Math.random() * 5);
-          if (zone === lastZone) zone = (zone + 1 + Math.floor(Math.random() * 2)) % 5;
-          lastZone = zone;
-
-          if (zone === 0) return { x: w * (0.08 + Math.random() * 0.28), y: -18 };
-          if (zone === 1) return { x: w * (0.36 + Math.random() * 0.34), y: -18 };
-          if (zone === 2) return { x: w * (0.7 + Math.random() * 0.32), y: -18 };
-          if (zone === 3) return { x: w + 16, y: h * (0.04 + Math.random() * 0.28) };
-          return { x: w + 16, y: h * (0.32 + Math.random() * 0.32) };
-        }
-
-        function taoVetLuaRoi() {
-          if (fireStreaks.length >= MAX_STREAKS) return;
-
-          const pos = chonVungXuatPhat();
-          const depth = 0.35 + Math.random() * 0.65;
-          const angle = Math.PI * 0.66 + (Math.random() - 0.5) * 0.08;
-          const laHatRoi = Math.random() < 0.3;
-
-          fireStreaks.push({
-            x: pos.x,
-            y: pos.y,
-            len: laHatRoi ? (14 + depth * 22) : (48 + depth * 80),
-            speed: laHatRoi ? (3.8 + depth * 3.0) : (5.5 + depth * 5.0),
-            width: laHatRoi ? (1.1 + depth * 1.0) : (0.9 + depth * 1.05),
-            angle,
+        function taoVetLua() {
+          if (streaks.length >= MAX_STREAKS) return;
+          const fromTop = Math.random() < 0.72;
+          const x = fromTop ? w * (0.18 + Math.random() * 0.8) : w + 10;
+          const y = fromTop ? -12 : h * (0.06 + Math.random() * 0.32);
+          const angle = Math.PI * 0.67 + (Math.random() - 0.5) * 0.05;
+          streaks.push({
+            x,
+            y,
+            len: 40 + Math.random() * 44,
+            speed: 7.2 + Math.random() * 4.5,
+            width: 1.2 + Math.random() * 0.6,
+            cos: Math.cos(angle),
+            sin: Math.sin(angle),
             life: 0,
-            maxLife: 38 + Math.random() * 26,
-            maxAlpha: 0.65 + depth * 0.33
+            maxLife: 24 + Math.random() * 14
           });
         }
 
-        function banTiaLuaCham(clientX, clientY) {
-          const now = performance.now();
-          if (now - lastTapTime < 80) return;
-          lastTapTime = now;
+        function resize() {
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = w;
+          canvas.height = h;
 
-          const count = 10 + Math.floor(Math.random() * 5);
-          for (let i = 0; i < count; i++) {
-            if (tapBursts.length >= MAX_TAP_BURSTS) tapBursts.shift();
-            const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-            const spd = 1.7 + Math.random() * 3.1;
-            tapBursts.push({
-              x: clientX,
-              y: clientY,
-              vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd - 0.45,
-              r: 1.0 + Math.random() * 1.4,
-              alpha: 0.94,
-              decay: 0.028 + Math.random() * 0.022,
-              color: emberColors[Math.floor(Math.random() * 4)]
-            });
+          embers.length = 0;
+          for (let i = 0; i < EMBER_COUNT; i++) {
+            embers.push(taoHat(true));
           }
         }
 
-        window.addEventListener("pointerdown", (e) => {
-          banTiaLuaCham(e.clientX, e.clientY);
-        }, { passive: true });
-
-        window.addEventListener("touchstart", (e) => {
-          if (e.touches && e.touches.length > 0) {
-            banTiaLuaCham(e.touches[0].clientX, e.touches[0].clientY);
-          }
-        }, { passive: true });
-
         function animate(time) {
-          bgCtx.clearRect(0, 0, w, h);
+          rafId = requestAnimationFrame(animate);
 
-          for (let i = 0; i < bokehOrbs.length; i++) {
-            const o = bokehOrbs[i];
-            o.y += o.vy;
-            o.x += o.vx + Math.sin(time * 0.0005 + o.phase) * 0.1;
-
-            if (o.y < -o.r - 40) {
-              bokehOrbs[i] = taoBokeh(false);
-              continue;
-            }
-
-            const g = bgCtx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
-            g.addColorStop(0, `rgba(${o.color}, ${o.alpha.toFixed(3)})`);
-            g.addColorStop(0.55, `rgba(${o.color}, ${(o.alpha * 0.35).toFixed(3)})`);
-            g.addColorStop(1, `rgba(${o.color}, 0)`);
-            bgCtx.fillStyle = g;
-            bgCtx.beginPath();
-            bgCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
-            bgCtx.fill();
-          }
-
-          for (let i = 0; i < bgEmbers.length; i++) {
-            const e = bgEmbers[i];
-            e.y += e.vy;
-            e.x += e.vx + Math.sin(time * e.swaySpeed + e.phase) * e.swayAmp;
-
-            if (e.y > h + 16 || e.x < -24) {
-              bgEmbers[i] = taoHatTanLua(false);
-              continue;
-            }
-
-            const twinkle = 0.52 + 0.48 * Math.sin(time * 0.0045 + e.phase);
-            const a = e.baseA * twinkle;
-
-            bgCtx.fillStyle = `rgba(${e.color}, ${(a * 0.3).toFixed(2)})`;
-            bgCtx.beginPath();
-            bgCtx.arc(e.x, e.y, e.r * 2.2, 0, Math.PI * 2);
-            bgCtx.fill();
-
-            bgCtx.fillStyle = `rgba(255, 247, 237, ${(a * 0.94).toFixed(2)})`;
-            bgCtx.beginPath();
-            bgCtx.arc(e.x, e.y, e.r * 0.85, 0, Math.PI * 2);
-            bgCtx.fill();
-          }
+          // Khóa ~30fps (skip frame dưới 33ms) giảm 50% tải CPU/GPU
+          if (time - lastFrameTime < 33) return;
+          lastFrameTime = time;
 
           ctx.clearRect(0, 0, w, h);
 
-          if (time >= nextSpawnAt) {
-            taoVetLuaRoi();
-            nextSpawnAt = time + 90 + Math.random() * 85;
-          }
+          // 1. Vẽ 16 hạt tàn lửa bằng fillRect đơn màu (không tạo gradient, không rác bộ nhớ)
+          for (let i = 0; i < embers.length; i++) {
+            const e = embers[i];
+            e.x += e.vx;
+            e.y += e.vy;
 
-          for (let i = fireStreaks.length - 1; i >= 0; i--) {
-            const f = fireStreaks[i];
-            const vx = Math.cos(f.angle) * f.speed;
-            const vy = Math.sin(f.angle) * f.speed;
-            f.x += vx;
-            f.y += vy;
-            f.life++;
-
-            const progress = f.life / f.maxLife;
-            if (progress >= 1 || f.y > h + 120 || f.x < -120) {
-              fireStreaks.splice(i, 1);
+            if (e.y > h + 10 || e.x < -12) {
+              embers[i] = taoHat(false);
               continue;
             }
 
-            const fade = progress < 0.15
-              ? progress / 0.15
-              : Math.pow(1 - (progress - 0.15) / 0.85, 1.3);
-            const alpha = f.maxAlpha * fade;
+            ctx.globalAlpha = e.alpha;
+            ctx.fillStyle = e.color;
+            ctx.fillRect(e.x, e.y, e.size, e.size);
+          }
 
-            if (alpha > 0.28 && Math.random() < 0.45 && sparks.length < MAX_SPARKS) {
-              sparks.push({
-                x: f.x + (Math.random() - 0.5) * 3,
-                y: f.y + (Math.random() - 0.5) * 3,
-                vx: -vx * 0.05 + (Math.random() - 0.5) * 0.52,
-                vy: -vy * 0.05 + 0.14 + Math.random() * 0.3,
-                r: 0.6 + Math.random() * 0.95,
-                alpha: alpha * 0.85,
-                color: emberColors[Math.floor(Math.random() * emberColors.length)]
-              });
+          // 2. Vẽ tối đa 2 vệt lửa rơi mảnh đơn màu
+          if (time >= nextStreakAt) {
+            taoVetLua();
+            nextStreakAt = time + 900 + Math.random() * 700;
+          }
+
+          ctx.lineCap = "round";
+          for (let i = streaks.length - 1; i >= 0; i--) {
+            const s = streaks[i];
+            s.x += s.cos * s.speed;
+            s.y += s.sin * s.speed;
+            s.life++;
+
+            const p = s.life / s.maxLife;
+            if (p >= 1 || s.y > h + 70 || s.x < -70) {
+              streaks.splice(i, 1);
+              continue;
             }
 
-            const curLen = f.len * Math.min(1, progress * 3.5);
-            const tailX = f.x - Math.cos(f.angle) * curLen;
-            const tailY = f.y - Math.sin(f.angle) * curLen;
+            const alpha = p < 0.2 ? (p / 0.2) * 0.72 : (1 - (p - 0.2) / 0.8) * 0.72;
+            const tailX = s.x - s.cos * s.len;
+            const tailY = s.y - s.sin * s.len;
 
-            const aura = ctx.createLinearGradient(f.x, f.y, tailX, tailY);
-            aura.addColorStop(0, `rgba(249, 115, 22, ${(alpha * 0.48).toFixed(2)})`);
-            aura.addColorStop(0.55, `rgba(234, 88, 12, ${(alpha * 0.22).toFixed(2)})`);
-            aura.addColorStop(1, "rgba(194, 65, 12, 0)");
-            ctx.strokeStyle = aura;
-            ctx.lineWidth = f.width * 3.0;
-            ctx.lineCap = "round";
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = "#fb923c";
+            ctx.lineWidth = s.width;
             ctx.beginPath();
-            ctx.moveTo(f.x, f.y);
+            ctx.moveTo(s.x, s.y);
             ctx.lineTo(tailX, tailY);
             ctx.stroke();
-
-            const core = ctx.createLinearGradient(f.x, f.y, tailX, tailY);
-            core.addColorStop(0, `rgba(255, 247, 237, ${alpha.toFixed(2)})`);
-            core.addColorStop(0.28, `rgba(251, 191, 36, ${(alpha * 0.92).toFixed(2)})`);
-            core.addColorStop(0.65, `rgba(249, 115, 22, ${(alpha * 0.65).toFixed(2)})`);
-            core.addColorStop(1, "rgba(234, 88, 12, 0)");
-            ctx.strokeStyle = core;
-            ctx.lineWidth = f.width;
-            ctx.beginPath();
-            ctx.moveTo(f.x, f.y);
-            ctx.lineTo(tailX, tailY);
-            ctx.stroke();
-
-            const headR = f.width * 3.4;
-            const headGlow = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, headR);
-            headGlow.addColorStop(0, `rgba(255, 252, 240, ${alpha.toFixed(2)})`);
-            headGlow.addColorStop(0.38, `rgba(251, 191, 36, ${(alpha * 0.72).toFixed(2)})`);
-            headGlow.addColorStop(0.72, `rgba(249, 115, 22, ${(alpha * 0.34).toFixed(2)})`);
-            headGlow.addColorStop(1, "rgba(234, 88, 12, 0)");
-            ctx.fillStyle = headGlow;
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, headR, 0, Math.PI * 2);
-            ctx.fill();
           }
 
-          for (let i = sparks.length - 1; i >= 0; i--) {
-            const p = sparks[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.alpha -= 0.032;
-            if (p.alpha <= 0) {
-              sparks.splice(i, 1);
-              continue;
-            }
-            ctx.fillStyle = `rgba(${p.color}, ${p.alpha.toFixed(2)})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          for (let i = tapBursts.length - 1; i >= 0; i--) {
-            const b = tapBursts[i];
-            b.x += b.vx;
-            b.y += b.vy;
-            b.vx *= 0.95;
-            b.vy = b.vy * 0.95 + 0.05;
-            b.alpha -= b.decay;
-            if (b.alpha <= 0) {
-              tapBursts.splice(i, 1);
-              continue;
-            }
-            ctx.fillStyle = `rgba(${b.color}, ${(b.alpha * 0.35).toFixed(2)})`;
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, b.r * 2.2, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = `rgba(255, 250, 235, ${b.alpha.toFixed(2)})`;
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, b.r * 0.9, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          requestAnimationFrame(animate);
+          ctx.globalAlpha = 1;
         }
+
+        function startLoop() {
+          if (rafId === null) {
+            lastFrameTime = 0;
+            rafId = requestAnimationFrame(animate);
+          }
+        }
+
+        function stopLoop() {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) stopLoop();
+          else startLoop();
+        });
 
         window.addEventListener("resize", resize);
         resize();
-        for (let k = 0; k < 4; k++) {
-          setTimeout(taoVetLuaRoi, k * 90);
-        }
-        requestAnimationFrame(animate);
+        startLoop();
       } catch (err) {
-        console.warn("Lỗi hiệu ứng lửa rơi:", err);
+        console.warn("Lỗi hiệu ứng nền:", err);
       }
     });
   </script>
