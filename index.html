@@ -4,23 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Kho Script Roblox</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Be+Vietnam+Pro:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- =========================================================================
+       MẪU PRELOAD TĨNH (TÙY CHỌN KHI ÚP ẢNH TRỰC TIẾP LÊN GITHUB)
+       Nếu bạn úp ảnh lên GitHub cùng thư mục index.html, có thể bỏ comment
+       các dòng dưới đây hoặc chỉ cần sửa trong CAI_DAT là web tự preload sẵn:
+       <link rel="preload" as="image" href="logo.png" fetchpriority="high" />
+       <link rel="preload" as="image" href="teddy.jpg" fetchpriority="high" />
+       <link rel="preload" as="image" href="apel.png" fetchpriority="high" />
+       ========================================================================= -->
 
   <script>
     /* =========================================================================
        KHU VỰC CẤU HÌNH DUY NHẤT (ĐẶT NGAY ĐẦU FILE — CỰC DỄ SỬA TRÊN ĐIỆN THOẠI)
        Mọi thứ cần thay đổi đều nằm gọn từ [MỤC 1] đến [MỤC 6] bên dưới!
        ========================================================================= */
-    var CAI_DAT = {
+    const CAI_DAT = {
 
       /* -----------------------------------------------------------------------
          [MỤC 1] TÊN TRANG & LOGO 1:1
          - tenTrang: Tên hiển thị ở đầu trang và trên tab trình duyệt.
-         - anhLogo:
-             + Cách 1: Úp ảnh lên GitHub cùng thư mục với index.html rồi điền tên file (vd: "logo.png")
-             + Cách 2: Dán link ảnh online (vd: "https://i.ibb.co/...")
+         - anhLogo (hỗ trợ 3 cách):
+             + Cách 1 (Khuyên dùng): Úp file ảnh lên GitHub cùng thư mục với index.html rồi điền tên file (vd: "logo.png")
+             + Cách 2 (Hiện 0ms không cần load): Chuyển ảnh sang Base64 rồi dán chuỗi "data:image/webp;base64,..."
+             + Cách 3: Dán link ảnh online (vd: "https://...")
              + Để trống "" web sẽ tự hiện chữ cái mặc định bên dưới.
          ----------------------------------------------------------------------- */
       tenTrang: "Kho Script Roblox",
@@ -63,7 +74,7 @@
          =======================================================================
          HƯỚNG DẪN CHỈNH SỬA SIÊU NHANH:
          1. THAY ẢNH BANNER (anhBanner):
-            - Điền tên file ảnh úp trên GitHub (vd: "bf1.jpg") hoặc dán link ảnh ("https://...").
+            - Điền tên file ảnh úp trên GitHub (vd: "teddy.jpg") hoặc dán link ảnh ("https://...").
             - Ảnh sẽ tự động hiển thị ĐẦY ĐỦ 100% không bị cắt góc hay cắt chữ.
             - Để trống "" web sẽ tự tạo banner cam lửa mặc định.
          2. THAY TIÊU ĐỀ (tenScript):
@@ -192,10 +203,57 @@
 
       }
     };
+
+    /* =========================================================================
+       TỰ ĐỘNG PRELOAD LOGO + 3 BANNER ĐẦU TIÊN NGAY TRONG <head>
+       Trình duyệt tải ảnh song song ngay khi vừa đọc trang, không chờ DOM xong
+       ========================================================================= */
+    (function tuDongPreloadAnh() {
+      try {
+        if (typeof CAI_DAT !== "object" || CAI_DAT === null || !document.head) return;
+
+        function themPreload(url) {
+          var clean = String(url || "").trim();
+          if (!clean || /^data:/i.test(clean)) return;
+          var link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "image";
+          link.href = clean;
+          link.setAttribute("fetchpriority", "high");
+          document.head.appendChild(link);
+        }
+
+        // 1. Preload logo
+        if (typeof CAI_DAT.anhLogo === "string") {
+          themPreload(CAI_DAT.anhLogo);
+        }
+
+        // 2. Preload 3 banner đầu tiên không rỗng
+        if (typeof CAI_DAT.cacMuc === "object" && CAI_DAT.cacMuc !== null) {
+          var keys = Object.keys(CAI_DAT.cacMuc);
+          var count = 0;
+          for (var i = 0; i < keys.length && count < 3; i++) {
+            var list = CAI_DAT.cacMuc[keys[i]];
+            if (!Array.isArray(list)) continue;
+            for (var j = 0; j < list.length && count < 3; j++) {
+              var item = list[j];
+              if (!item || typeof item !== "object") continue;
+              var rawAnh = item.anhBanner !== undefined ? item.anhBanner
+                : (item.anh !== undefined ? item.anh : (item.banner !== undefined ? item.banner : ""));
+              var cleanAnh = String(rawAnh || "").trim();
+              if (cleanAnh && !/^data:/i.test(cleanAnh)) {
+                themPreload(cleanAnh);
+                count++;
+              }
+            }
+          }
+        }
+      } catch (e) {}
+    })();
   </script>
 
   <!-- =========================================================================
-       CSS TƯƠNG THÍCH 100% iOS SAFARI, ANDROID CHROME & WEBVIEW — SIÊU NHẸ
+       CSS GLOSSY DARK EMBER — TỐI ƯU 100% CHO ANDROID & iOS MÁY YẾU
        ========================================================================= -->
   <style>
     :root {
@@ -241,7 +299,7 @@
     body {
       background-image: linear-gradient(180deg, #090605 0%, #060404 100%);
       padding-bottom: 96px;
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Lớp nền tĩnh tạo chiều sâu cam lửa + lưới chấm mảnh (0% CPU) */
@@ -284,7 +342,7 @@
     }
 
     /* =========================================================================
-       DARK EMBER GLASS (.ember-glass) — KHÔNG backdrop-filter, SIÊU MƯỢT
+       GLOSSY DARK EMBER GLASS (.ember-glass) — KHÔNG backdrop-filter, SIÊU MƯỢT
        ========================================================================= */
     .ember-glass {
       position: relative;
@@ -327,22 +385,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-    }
-
-    .logo-fallback {
       font-family: "Barlow Condensed", "Be Vietnam Pro", sans-serif;
       font-size: 62px;
       font-weight: 800;
       color: #ffffff;
-      line-height: 1;
-      user-select: none;
+      overflow: hidden;
     }
 
     .brand-logo img {
-      position: absolute;
-      top: 0;
-      left: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -664,7 +714,7 @@
       overflow: hidden;
     }
 
-    /* Hiển thị TRỌN VẸN 100% ảnh banner không cắt góc/cắt chữ và không sập chiều cao */
+    /* Hiển thị TRỌN VẸN 100% ảnh banner không cắt góc/cắt chữ */
     .card-banner {
       display: flex;
       align-items: center;
@@ -681,7 +731,7 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: 340px;
+      max-height: 320px;
       object-fit: contain;
     }
 
@@ -801,7 +851,7 @@
     .music-pill {
       position: fixed;
       bottom: 16px;
-      bottom: calc(16px + env(safe-area-inset-bottom));
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       left: 14px;
       z-index: 90;
       display: inline-flex;
@@ -850,7 +900,7 @@
     .back-top-btn {
       position: fixed;
       bottom: 16px;
-      bottom: calc(16px + env(safe-area-inset-bottom));
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       right: 14px;
       z-index: 90;
       width: 44px;
@@ -878,7 +928,7 @@
     .toast {
       position: fixed;
       bottom: 72px;
-      bottom: calc(72px + env(safe-area-inset-bottom));
+      bottom: calc(72px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(14px);
       padding: 10px 20px;
@@ -973,7 +1023,7 @@
   <div class="toast ember-glass" id="toast" role="status" aria-live="polite"></div>
 
   <!-- =========================================================================
-       LOGIC TƯƠNG THÍCH 100% iOS SAFARI, ANDROID CHROME & WEBVIEW CŨ
+       LOGIC HIỂN THỊ TRỰC TIẾP TỨC THÌ — TƯƠNG THÍCH 100% iOS & ANDROID CŨ
        ========================================================================= -->
   <script>
     (function khoiTaoWeb() {
@@ -1056,17 +1106,16 @@
           danhSachMucHopLe.push(tenMuc);
           demTheoMuc[tenMuc] = soItemHopLe;
         }
-      } catch (err) {
-        if (window.console && console.warn) console.warn("Lỗi chuẩn hóa dữ liệu:", err);
+      } catch (e) {
+        if (window.console && console.warn) console.warn("Lỗi chuẩn hóa dữ liệu:", e);
       }
 
       var mucDangChon = "Tất Cả";
       var tuKhoaTim = "";
       var searchTimer = null;
 
-      // Cache SVG mặc định
-      var svgBannerCache = (typeof Map === "function") ? new Map() : null;
-      var svgBannerObj = {};
+      // Cache SVG banner mặc định trong object thuần
+      var svgBannerCache = {};
 
       var searchInput = document.getElementById("searchInput");
       var clearSearchBtn = document.getElementById("clearSearchBtn");
@@ -1083,7 +1132,7 @@
           if (typeof s.normalize === "function") {
             s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
           }
-        } catch (err) {}
+        } catch (e) {}
         return s.replace(/đ/g, "d");
       }
 
@@ -1114,23 +1163,12 @@
           window._toastTimer = setTimeout(function () {
             t.classList.remove("show");
           }, 2200);
-        } catch (err) {}
-      }
-
-      function getSvgCache(key) {
-        if (svgBannerCache) return svgBannerCache.get(key);
-        return svgBannerObj[key];
-      }
-
-      function setSvgCache(key, val) {
-        if (svgBannerCache) svgBannerCache.set(key, val);
-        else svgBannerObj[key] = val;
+        } catch (e) {}
       }
 
       function taoBannerMacDinh(tieuDe) {
         var key = "s:" + String(tieuDe || "None").toUpperCase();
-        var cached = getSvgCache(key);
-        if (cached) return cached;
+        if (svgBannerCache[key]) return svgBannerCache[key];
 
         var text = escapeXml(String(tieuDe || "None").toUpperCase());
         var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">'
@@ -1155,7 +1193,7 @@
           + '<text x="320" y="184" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="800" letter-spacing="2">' + text + '</text>'
           + '</svg>';
         var uri = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-        setSvgCache(key, uri);
+        svgBannerCache[key] = uri;
         return uri;
       }
 
@@ -1163,8 +1201,7 @@
         var badgeRaw = String(tenMuc || "CLIENT HACK").toUpperCase();
         var titleRaw = String(tieuDe || "None").toUpperCase();
         var key = "c:" + badgeRaw + "|" + titleRaw;
-        var cached = getSvgCache(key);
-        if (cached) return cached;
+        if (svgBannerCache[key]) return svgBannerCache[key];
 
         var text = escapeXml(titleRaw);
         var badge = escapeXml(badgeRaw);
@@ -1187,79 +1224,8 @@
           + '<text x="200" y="224" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="800" letter-spacing="2">' + text + '</text>'
           + '</svg>';
         var uri = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-        setSvgCache(key, uri);
+        svgBannerCache[key] = uri;
         return uri;
-      }
-
-      /* =======================================================================
-         HÀM TẢI ẢNH BỀN BỈ 3 BƯỚC NGẦM (KHÔNG BAO GIỜ HIỆN Ô TRỐNG / TRẮNG)
-         - Bước 0: URL gốc trực tiếp (không gắn referrerPolicy / crossOrigin)
-         - Bước 1: wsrv.nl (WebP, referrerPolicy = "no-referrer")
-         - Bước 2: i0.wp.com (WordPress Photon CDN)
-         ======================================================================= */
-      function taiAnhBenBi(url, onLoaded) {
-        var cleanUrl = String(url || "").trim();
-        if (!cleanUrl || typeof onLoaded !== "function") return;
-
-        var steps = [{ src: cleanUrl, noRef: false }];
-        if (/^https?:\/\//i.test(cleanUrl)) {
-          steps.push({
-            src: "https://wsrv.nl/?url=" + encodeURIComponent(cleanUrl) + "&output=webp&q=85",
-            noRef: true
-          });
-          steps.push({
-            src: "https://i0.wp.com/" + cleanUrl.replace(/^https?:\/\//i, ""),
-            noRef: true
-          });
-        }
-
-        var idx = 0;
-        var done = false;
-
-        function thuBuoc() {
-          if (done || idx >= steps.length) return;
-          var current = steps[idx];
-          idx++;
-
-          var probe = new Image();
-          if (current.noRef) {
-            try {
-              probe.referrerPolicy = "no-referrer";
-            } catch (err) {}
-          }
-
-          var finishedStep = false;
-          var timer = setTimeout(function () {
-            if (finishedStep || done) return;
-            finishedStep = true;
-            probe.onload = null;
-            probe.onerror = null;
-            thuBuoc();
-          }, 4500);
-
-          probe.onload = function () {
-            if (finishedStep || done) return;
-            finishedStep = true;
-            clearTimeout(timer);
-            if (probe.naturalWidth > 0) {
-              done = true;
-              onLoaded(probe.src);
-            } else {
-              thuBuoc();
-            }
-          };
-
-          probe.onerror = function () {
-            if (finishedStep || done) return;
-            finishedStep = true;
-            clearTimeout(timer);
-            thuBuoc();
-          };
-
-          probe.src = current.src;
-        }
-
-        thuBuoc();
       }
 
       /* Copy Script chuẩn Android Chrome & iOS + fallback execCommand */
@@ -1284,7 +1250,7 @@
           } else {
             hienThongBao("Không thể copy tự động.");
           }
-        } catch (err) {
+        } catch (e) {
           hienThongBao("Không thể copy tự động.");
         }
       }
@@ -1351,22 +1317,27 @@
           var titleEl = document.getElementById("brandTitle");
           if (titleEl) titleEl.textContent = CFG.tenTrang;
 
+          // Hiển thị trực tiếp thẻ <img> cho Logo (không nháy chữ K trước)
           var logoEl = document.getElementById("brandLogo");
           if (logoEl) {
             logoEl.innerHTML = "";
-            var fallbackSpan = document.createElement("span");
-            fallbackSpan.className = "logo-fallback";
-            fallbackSpan.textContent = CFG.chuLogoMacDinh;
-            logoEl.appendChild(fallbackSpan);
-
             if (CFG.anhLogo !== "") {
-              taiAnhBenBi(CFG.anhLogo, function (validSrc) {
-                var img = document.createElement("img");
-                img.alt = CFG.tenTrang;
-                img.src = validSrc;
-                fallbackSpan.style.display = "none";
-                logoEl.appendChild(img);
-              });
+              var img = document.createElement("img");
+              img.alt = CFG.tenTrang;
+              img.setAttribute("fetchpriority", "high");
+              img.decoding = "sync";
+              try {
+                img.referrerPolicy = "no-referrer";
+              } catch (e) {}
+              img.onerror = function () {
+                img.onerror = null;
+                logoEl.innerHTML = "";
+                logoEl.textContent = CFG.chuLogoMacDinh;
+              };
+              img.src = CFG.anhLogo;
+              logoEl.appendChild(img);
+            } else {
+              logoEl.textContent = CFG.chuLogoMacDinh;
             }
           }
 
@@ -1397,8 +1368,8 @@
             socialRow.appendChild(frag);
             socialRow.classList.toggle("empty", !coNut);
           }
-        } catch (err) {
-          if (window.console && console.warn) console.warn("Lỗi vẽ đầu trang:", err);
+        } catch (e) {
+          if (window.console && console.warn) console.warn("Lỗi vẽ đầu trang:", e);
         }
       }
 
@@ -1440,8 +1411,8 @@
 
           bar.innerHTML = "";
           bar.appendChild(frag);
-        } catch (err) {
-          if (window.console && console.warn) console.warn("Lỗi vẽ danh mục:", err);
+        } catch (e) {
+          if (window.console && console.warn) console.warn("Lỗi vẽ danh mục:", e);
         }
       }
 
@@ -1563,15 +1534,15 @@
           searchDropdown.innerHTML = "";
           searchDropdown.appendChild(frag);
           searchDropdown.classList.add("open");
-        } catch (err) {
-          if (window.console && console.warn) console.warn("Lỗi dropdown:", err);
+        } catch (e) {
+          if (window.console && console.warn) console.warn("Lỗi dropdown:", e);
         }
       }
 
       var iconExternal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
       var iconDownload = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 
-      function taoTheItem(item) {
+      function taoTheItem(item, renderIndex) {
         var card = document.createElement("article");
         card.className = item.laLuoi2Cot ? "client-card ember-glass" : "card ember-glass";
 
@@ -1581,17 +1552,29 @@
 
         var bannerDiv = document.createElement("div");
         bannerDiv.className = item.laLuoi2Cot ? "client-banner" : "card-banner";
+
+        // Gán trực tiếp img.src ngay lập tức (không tải ngầm trễ, không loading="lazy")
         var img = document.createElement("img");
         img.alt = item.tenScript;
-        // Gán sẵn banner SVG mặc định ngay từ 0ms để không bao giờ bị khung đen trống
-        img.src = bannerMacDinh;
+
+        if (renderIndex < 3) {
+          img.setAttribute("fetchpriority", "high");
+          img.decoding = "sync";
+        } else {
+          img.decoding = "async";
+        }
 
         if (item.anhBanner !== "") {
-          (function (targetImg, urlAnh) {
-            taiAnhBenBi(urlAnh, function (validSrc) {
-              targetImg.src = validSrc;
-            });
-          })(img, item.anhBanner);
+          try {
+            img.referrerPolicy = "no-referrer";
+          } catch (e) {}
+          img.onerror = function () {
+            img.onerror = null;
+            img.src = bannerMacDinh;
+          };
+          img.src = item.anhBanner;
+        } else {
+          img.src = bannerMacDinh;
         }
 
         bannerDiv.appendChild(img);
@@ -1649,8 +1632,9 @@
             else nhomScript.push(ketQua[i]);
           }
 
+          var renderCount = 0;
           for (var s = 0; s < nhomScript.length; s++) {
-            frag.appendChild(taoTheItem(nhomScript[s]));
+            frag.appendChild(taoTheItem(nhomScript[s], renderCount++));
           }
 
           if (nhomLuoi2Cot.length > 0) {
@@ -1659,7 +1643,7 @@
             for (var c = 0; c < nhomLuoi2Cot.length; c++) {
               var col = document.createElement("div");
               col.className = "client-col";
-              col.appendChild(taoTheItem(nhomLuoi2Cot[c]));
+              col.appendChild(taoTheItem(nhomLuoi2Cot[c], renderCount++));
               grid.appendChild(col);
             }
             frag.appendChild(grid);
@@ -1667,12 +1651,12 @@
 
           khung.innerHTML = "";
           khung.appendChild(frag);
-        } catch (err) {
-          if (window.console && console.warn) console.warn("Lỗi vẽ danh sách:", err);
+        } catch (e) {
+          if (window.console && console.warn) console.warn("Lỗi vẽ danh sách:", e);
         }
       }
 
-      // Debounce nhẹ 80ms khi nhập tìm kiếm
+      // Debounce 80ms khi nhập tìm kiếm
       if (searchInput) {
         searchInput.addEventListener("input", function (e) {
           tuKhoaTim = e.target.value;
@@ -1708,10 +1692,7 @@
       });
 
       /* =======================================================================
-         NHẠC NỀN CHUẨN iOS SAFARI + ANDROID CHROME + WEBVIEW
-         - Tự đổi link GitHub raw 302 redirect sang raw.githubusercontent.com
-         - Không dùng playInFlight gây kẹt nút
-         - Gọi play() đồng bộ trong touchend / click (+ touchstart riêng iOS)
+         NHẠC NỀN ỔN ĐỊNH CHO CẢ iOS SAFARI & ANDROID CHROME / WEBVIEW
          ======================================================================= */
       function chuanHoaLinkNhac(url) {
         var raw = String(url || "").trim();
@@ -1796,7 +1777,7 @@
           bgMusic.src = musicUrls[musicUrlIdx];
           try {
             bgMusic.load();
-          } catch (err) {}
+          } catch (e) {}
           if (autoPlay && !userMuted) {
             batNhac(false);
           }
@@ -1840,7 +1821,7 @@
               removeUnlockListeners();
               capNhatTrangThaiNhac();
             }
-          } catch (err) {
+          } catch (e) {
             capNhatTrangThaiNhac();
           }
         }
@@ -1895,11 +1876,11 @@
 
         capNhatTrangThaiNhac();
         attachUnlockListeners();
-      } catch (err) {
-        if (window.console && console.warn) console.warn("Lỗi nhạc nền:", err);
+      } catch (e) {
+        if (window.console && console.warn) console.warn("Lỗi nhạc nền:", e);
       }
 
-      /* ---------------- BACK TO TOP (FALLBACK AN TOÀN CHO ANDROID CŨ) ---------------- */
+      /* ---------------- BACK TO TOP (FALLBACK AN TOÀN CHO WEBVIEW CŨ) ---------------- */
       var backToTopBtn = document.getElementById("backToTopBtn");
       if (backToTopBtn) {
         var scrollTicking = false;
@@ -1921,7 +1902,7 @@
         backToTopBtn.addEventListener("click", function () {
           try {
             window.scrollTo({ top: 0, behavior: "smooth" });
-          } catch (err) {
+          } catch (e) {
             window.scrollTo(0, 0);
           }
         });
@@ -2143,8 +2124,8 @@
         window.addEventListener("resize", resize);
         resize();
         startLoop();
-      } catch (err) {
-        if (window.console && console.warn) console.warn("Lỗi hiệu ứng nền:", err);
+      } catch (e) {
+        if (window.console && console.warn) console.warn("Lỗi hiệu ứng nền:", e);
       }
     });
   </script>
