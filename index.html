@@ -175,18 +175,22 @@
           {
             tenScript: "Delta X QT",
             anhBanner: "img/delta.png",
-            linkScript: "https://example.com/client-1"
+            linkScript: "https://example.com/client-1",
+            heDieuHanh: "Adr"
           },
           {
             tenScript: "Delta X VNG",
             anhBanner: "img/delta.png",
-            linkScript: "https://example.com/client-2"
+            linkScript: "https://example.com/client-2",
+            heDieuHanh: "iOS"
           }
-          // >>> MẪU THÊM CLIENT MỚI VÀO CLIENT HACK (bỏ dấu // ở 5 dòng dưới):
+          // >>> MẪU THÊM CLIENT MỚI VÀO CLIENT HACK (bỏ dấu // ở 6 dòng dưới):
+          //     heDieuHanh: điền "Adr", "iOS", hoặc "Adr / iOS"; để "" nếu muốn ẩn nhãn
           // ,{
           //   tenScript: "Tên Client Mới",
           //   anhBanner: "ten-anh-1-1.png",
-          //   linkScript: "https://link-tai-client.com"
+          //   linkScript: "https://link-tai-client.com",
+          //   heDieuHanh: "Adr"
           // }
         ]
 
@@ -814,6 +818,35 @@
       display: block;
     }
 
+    /* Nhãn hệ điều hành (Adr / iOS) ở góc trên bên phải banner Client Hack */
+    .os-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 3;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+      color: #ffffff;
+      background: rgba(234, 88, 12, 0.92);
+      border: 1px solid rgba(254, 215, 170, 0.65);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .os-badge.is-adr {
+      background: rgba(22, 163, 74, 0.92);
+      border-color: rgba(134, 239, 172, 0.75);
+    }
+
+    .os-badge.is-ios {
+      background: rgba(15, 23, 42, 0.88);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
     .client-title {
       text-align: center;
       font-size: 15.5px;
@@ -1098,7 +1131,8 @@
               laLuoi2Cot: laLuoi2Cot,
               tenScript: String(tenRaw || "None").trim() || "None",
               anhBanner: String(anhRaw || "").trim(),
-              linkScript: String(linkRaw || "").trim()
+              linkScript: String(linkRaw || "").trim(),
+              heDieuHanh: String((rawItem.heDieuHanh !== undefined && rawItem.heDieuHanh !== null) ? rawItem.heDieuHanh : ((rawItem.os !== undefined && rawItem.os !== null) ? rawItem.os : "")).trim()
             });
             soItemHopLe++;
           }
@@ -1578,6 +1612,24 @@
         }
 
         bannerDiv.appendChild(img);
+
+        // Hiển thị nhãn hệ điều hành (Adr / iOS) ở góc trên bên phải banner Client Hack
+        if (item.laLuoi2Cot && item.heDieuHanh) {
+          var badge = document.createElement("span");
+          var osLow = item.heDieuHanh.toLowerCase();
+          var hasAdr = osLow.indexOf("adr") !== -1 || osLow.indexOf("android") !== -1;
+          var hasIos = osLow.indexOf("ios") !== -1;
+          var osClass = "os-badge";
+          if (hasAdr && !hasIos) {
+            osClass += " is-adr";
+          } else if (hasIos && !hasAdr) {
+            osClass += " is-ios";
+          }
+          badge.className = osClass;
+          badge.textContent = item.heDieuHanh;
+          bannerDiv.appendChild(badge);
+        }
+
         card.appendChild(bannerDiv);
 
         var title = document.createElement("h2");
